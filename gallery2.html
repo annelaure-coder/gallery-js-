@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma gallerie🌟</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center fixed;
+            background-size: cover;
+            padding: 40px 0;
+            margin: 0;
+            color: #f0f0f0; 
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5); /* Glow effect */
+        }
+        .first{
+            display: block;
+        }
+     .search-bar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin:20px auto 20px;
+        gap: 10px;
+     }
+       .input[type="text"]{
+       font-family: 'Segoe UI', sans-serif;
+       font-size: 20px;
+       width: 70%;
+        height: 40px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(26, 6, 6, 0.5);
+       }
+       button{
+        padding: 10px 20px;
+        font-size: 20px;
+        border-radius: 10px;
+        background-color: #71b9d5;
+        color: #fff;
+        border: none;
+        transition: transform 0.3s ease;
+       }
+       button :hover{
+        cursor: pointer;
+        transform: scale(1.1);
+       }
+       .images{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+       }
+        .image-container {
+             background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            flex-direction: column; 
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); /* Deep shadow */
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .image-container img {
+            width: 48%;
+            max-width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            cursor: pointer;
+            transform: scale(1.1); 
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.5); 
+        }
+
+        @media (max-width: 600px) {
+            .image-container img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <div class="first">
+    <h1>Ma gallerie🌟</h1>
+    <div class="search-bar">
+        <input type="text" id="text" class="input" placeholder="Souvenir à retrouver...">
+        <button type="submit" onclick="chercheSouvenir()">Retrouve</button>
+      </div>
+    </div>
+      
+<div class="images">
+        <img src="bebe.png" alt="bebe">
+        <img src="bedz.jpg" alt="bedz">
+        <img src="ma.png" alt="ma">
+        <img src="les filles.jpg" alt="les filles">
+        <img src="moi.jpg" alt="moi">
+        <img src="nde.jpg" alt="nde">
+        <img src="ndeyii.jpg" alt="ndeyi">
+        <img src="tehila.jpg" alt="tehila">
+        <img src="Winny.jpg" alt="winny">
+        <img src="yoyo.jpg" alt="yoyo">
+    </div>
+    </div>
+    <script>
+function chercheSouvenir(){
+    const input=document.getElementById('text').value.toLowerCase();
+    const images=document.querySelectorAll(".image-container img");
+
+    images.forEach((img)=>{
+        const altText=img.alt.toLowerCase();
+        img.style.display=altText.includes(input)?"inline-block":"none";
+    })
+}
+const images=document.querySelectorAll(".image-container img");
+images.forEach((img)=>{
+    img.addEventListener('click',()=>{
+        window.open(img.src,"_blank");
+    })
+})
+    </script>
+</body>
+</html>
